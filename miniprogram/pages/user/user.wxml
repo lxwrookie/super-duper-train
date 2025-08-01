@@ -1,0 +1,7 @@
+<view class="container">
+  <text class="title">个人中心</text>
+  <view class="user-info">
+    <text>欢迎使用点餐小程序</text>
+    <button bindtap="logout">退出登录</button>
+  </view>
+</view>

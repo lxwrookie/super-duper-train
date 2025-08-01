@@ -1,0 +1,12 @@
+<view class="container">
+  <view class="title">订单历史</view>
+  <view class="cart-list">
+    <view class="cart-item" wx:for="{{orders}}" wx:key="id">
+      <view>
+        <text>订单时间：{{item.time}}</text>
+        <text wx:for="{{item.items}}" wx:key="id">{{item.name}} x {{item.quantity}}</text>
+      </view>
+      <text>￥{{item.totalPrice}}</text>
+    </view>
+  </view>
+</view>
