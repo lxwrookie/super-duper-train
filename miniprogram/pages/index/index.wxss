@@ -1,24 +1,90 @@
 /* index.wxss */
+.main-layout {
+  display: flex;
+  height: calc(100vh - 120rpx);
+}
+
+.category-tab {
+  width: 160rpx;
+  min-width: 80rpx;
+  background: linear-gradient(to bottom, #f9f9f9, #ffffff);
+  border-right: 2rpx solid #eee;
+  box-shadow: 2rpx 0 4rpx rgba(0,0,0,0.05);
+}
+
+.category-tab .tab-item{
+  padding: 10rpx;
+  font-size: 32rpx;
+  text-align: center;
+  color: #666;
+  position: relative;
+  margin-bottom: 10rpx;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0; /* 调试：添加背景色 */
+}
+
+/* .category-tab .tab-item::before {
+  content: "";
+  display: block;
+  width: 20rpx;
+  height: 20rpx;
+  background: url('/images/category/icon_{{item.name}}.png') no-repeat center;
+  background-size: cover;
+  margin-right: 10rpx;
+} */
+
+.category-tab .tab-item.active {
+  background: linear-gradient(to right, #ff6600, #ff8533);
+  border-radius: 8rpx;
+  color: white;
+  box-shadow: 0 0 10rpx rgba(255, 102, 0, 0.3); /* 突出选中项 */
+}
+
+/* .category-tab .tab-item:hover {
+  background-color: #fafafa;
+  color: #444;
+  box-shadow: 0 0 5rpx rgba(0,0,0,0.1);
+} */
+
+.category-tab .tab-item.active:hover {
+  background: linear-gradient(to right, #ff8533, #ff6600);
+  box-shadow: 0 0 15rpx rgba(255, 102, 0, 0.4);
+}
+
+.content-area {
+  flex: 1;
+  overflow-y: auto; /* 启用垂直滚动 */
+  padding: 20rpx 10rpx 0 20rpx;
+}
+
 .food-list {
   display: flex;
   flex-direction: column;
-  gap: 15rpx;
+  gap: 20rpx;
 }
 
 .food-item {
   background-color: #fff;
   padding: 20rpx;
-  border-radius: 12rpx;
-  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.1);
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 16rpx rgba(0,0,0,0.1);
   display: flex;
   align-items: center;
+  transition: background-color 0.2s;
+}
+
+.food-item:hover {
+  background-color: #fafafa;
 }
 
 .food-image {
-  width: 120rpx;
-  height: 120rpx;
-  border-radius: 8rpx;
-  margin-right: 15rpx;
+  width: 130rpx;
+  height: 130rpx;
+  border-radius: 10rpx;
+  margin-right: 20rpx;
 }
 
 .food-info {
@@ -26,7 +92,7 @@
 }
 
 .food-info text {
-  font-size: 28rpx;
+  font-size: 30rpx;
   display: block;
 }
 
@@ -39,27 +105,154 @@
   color: #ff6600;
 }
 
+.food-item button {
+  background: linear-gradient(to right, #ff6600, #ff8533);
+  color: #fff;
+  border-radius: 8rpx;
+  padding: 10rpx 15rpx;
+  font-size: 24rpx;
+  max-width: 180rpx;
+  min-height: 60rpx;
+  text-align: center;
+}
+
 .cart-bar {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background-color: #fff;
-  padding: 20rpx;
+  height: 80rpx;
+  background: linear-gradient(to right, #ff6600, #ff8533);
+  padding: 25rpx;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 -4rpx 8rpx rgba(0,0,0,0.1);
+  box-shadow: 0 -8rpx 16rpx rgba(0,0,0,0.1);
+  color: #fff;
 }
 
 .cart-info text {
+  font-size: 30rpx;
+}
+
+.cart-bar button {
+  background: linear-gradient(to right, #ff8533, #ff6600);
+  color: #fff;
+  border-radius: 12rpx;
+  padding: 15rpx 30rpx;
+  font-size: 30rpx;
+}
+.cart-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.cart-modal-content {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  width: 80%;
+  max-height: 70%;
+  overflow-y: auto;
+  box-shadow: 0 8rpx 16rpx rgba(0,0,0,0.2);
+}
+
+.cart-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.cart-modal-header text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.close-btn {
+  font-size: 40rpx;
+  color: #666;
+  cursor: pointer;
+}
+
+.cart-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.cart-modal-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+}
+
+.cart-modal-item text {
+  font-size: 28rpx;
+  color: #333;
+}
+.remove-btn {
+  color: #dc3545;
+  font-size: 24rpx;
+  padding: 5rpx 10rpx;
+  border-radius: 4rpx;
+  cursor: pointer;
+}
+.modal-close-btn {
+  background: linear-gradient(to right, #ff6600, #ff8533);
+  color: #fff;
+  border-radius: 12rpx;
+  padding: 10rpx 20rpx;
+  font-size: 28rpx;
+  width: 100%;
+  margin-top: 20rpx;
+}
+.random-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding: 20rpx;
+}
+
+.category-checkbox {
+  display: flex;
+  align-items: center;
+  padding: 10rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+.category-checkbox text {
+  margin-left: 10rpx;
   font-size: 28rpx;
   color: #333;
 }
 
-.cart-bar button {
-  background-color: #ff6600;
+.random-btn {
+  background: linear-gradient(to right, #ff6600, #ff8533);
   color: #fff;
-  border-radius: 10rpx;
+  border-radius: 12rpx;
   padding: 10rpx 20rpx;
+  font-size: 28rpx;
+  width: 150rpx;
+  align-self: center;
+}
+
+.random-result {
+  margin-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
 }

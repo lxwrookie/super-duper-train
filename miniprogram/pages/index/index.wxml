@@ -1,19 +1,66 @@
 <view class="container">
-  <view class="title">菜单</view>
-  <view class="food-list">
-    <view class="food-item" wx:for="{{menu}}" wx:key="id">
-      <image class="food-image" src="{{item.image}}"></image>
-      <view class="food-info">
+  <view class="main-layout">
+    <scroll-view class="category-tab" scroll-y>
+      <view wx:for="{{categories}}" wx:key="id" bindtap="switchCategory" data-index="{{index}}" class="{{currentCategory === index ? 'active tab-item' : 'tab-item'}}">
         <text>{{item.name}}</text>
-        <text>￥{{item.price}}</text>
       </view>
-      <button bindtap="addToCart" data-id="{{item.id}}">加入购物车</button>
+      <view bindtap="switchCategory" data-index="{{categories.length}}" class="{{currentCategory === categories.length ? 'active tab-item' : 'tab-item'}}">
+        <text>随机菜品</text>
+      </view>
+    </scroll-view>
+    <view class="content-area">
+      <view class="food-list">
+        <view class="food-item" wx:for="{{currentFoods}}" wx:key="id">
+          <image class="food-image" src="{{item.image}}"></image>
+          <view class="food-info">
+            <text>{{item.name}}</text>
+            <text>￥{{item.price}}</text>
+          </view>
+          <button bindtap="addToCart" data-id="{{item.id}}">加入购物车</button>
+        </view>
+      </view>
+      <!-- NEW: 随机菜品界面，改为勾选列表 -->
+      <view class="random-section" wx:if="{{currentCategory === categories.length}}">
+        <checkbox-group bindchange="updateSelectedCategories">
+          <view class="category-checkbox" wx:for="{{categories}}" wx:key="id">
+            <checkbox value="{{item.name}}"/> <!-- NEW: 修正 checked 绑定 -->
+            <text>{{item.name}}</text>
+          </view>
+        </checkbox-group>
+        <button class="random-btn" bindtap="randomSelect">随机</button>
+        <view class="random-result" wx:if="{{randomFoods.length > 0}}">
+          <view class="food-item" wx:for="{{randomFoods}}" wx:key="id">
+            <image class="food-image" src="{{item.image}}"></image>
+            <view class="food-info">
+              <text>{{item.name}} ({{item.category}})</text>
+              <text>￥{{item.price}}</text>
+            </view>
+            <button bindtap="addToCart" data-id="{{item.id}}">加入购物车</button>
+          </view>
+        </view>
+      </view>
     </view>
   </view>
   <view class="cart-bar" wx:if="{{cart.length > 0}}">
-    <view class="cart-info">
-      <text>已选 {{cart.length}} 件，总计：￥{{totalPrice}}</text>
+  <view class="cart-info" bindtap="showCartDetail">
+    <text>已选 {{cart.length}} 件，总计：￥{{totalPrice}}</text>
+  </view>
+  <button bindtap="submitOrder">提交订单</button>
+</view>
+  <view class="cart-modal" wx:if="{{showCartModal}}">
+    <view class="cart-modal-content">
+      <view class="cart-modal-header">
+        <text>购物车详情</text>
+        <text class="close-btn" bindtap="hideCartDetail">×</text>
+      </view>
+      <view class="cart-modal-list">
+        <view class="cart-modal-item" wx:for="{{cart}}" wx:key="id">
+          <text>{{item.name}} x {{item.quantity}}</text>
+          <text>￥{{item.price * item.quantity}}</text>
+          <text class="remove-btn" bindtap="removeFromCart" data-id="{{item.id}}">取消</text>
+        </view>
+      </view>
+      <button bindtap="hideCartDetail" class="modal-close-btn">关闭</button>
     </view>
-    <button bindtap="submitOrder">提交订单</button>
   </view>
 </view>
